@@ -312,28 +312,28 @@ def obtener_libro(libro_id):
 # CODE SMELL #2: Nombres de variables poco descriptivos
 @app.route('/api/usuarios', methods=['POST'])
 def agregar_usuario():
-    d = request.get_json()
+    datos_request = request.get_json()
     
-    if not d or 'nombre' not in d:
+    if not datos_request or 'nombre' not in datos_request:
         return jsonify({'error': 'Datos invalidos'}), 400
     
-    # Generar ID
+    # Generar ID autoincremental
     if len(usuarios) == 0:
-        nid = 1
+        nuevo_id = 1
     else:
-        nid = max([u['id'] for u in usuarios]) + 1
+        nuevo_id = max([usuario['id'] for usuario in usuarios]) + 1
     
-    u = {
-        'id': nid,
-        'nombre': d['nombre'],
-        'email': d.get('email', ''),
-        'telefono': d.get('telefono', ''),
+    nuevo_usuario = {
+        'id': nuevo_id,
+        'nombre': datos_request['nombre'],
+        'email': datos_request.get('email', ''),
+        'telefono': datos_request.get('telefono', ''),
         'fecha_registro': datetime.now().strftime('%Y-%m-%d'),
         'activo': True
     }
     
-    usuarios.append(u)
-    return jsonify(u), 201
+    usuarios.append(nuevo_usuario)
+    return jsonify(nuevo_usuario), 201
 
 @app.route('/api/usuarios', methods=['GET'])
 def listar_usuarios():
