@@ -339,7 +339,6 @@ def agregar_usuario():
 def listar_usuarios():
     return jsonify(usuarios), 200
 
-# CODE SMELL #3: Números mágicos sin constantes
 @app.route('/api/prestamos', methods=['POST'])
 def crear_prestamo():
     data = request.get_json()
